@@ -4,108 +4,147 @@
 ![Linguagem](https://img.shields.io/badge/language-Java-orange)  
 ![Última atualização](https://img.shields.io/badge/última%20atualização-2025--01--27-brightgreen)
 
+---
+
 ## Sumário
 1. [Descrição do Projeto](#descrição-do-projeto)  
 2. [Funcionalidades](#funcionalidades)  
 3. [Pré-requisitos](#pré-requisitos)  
 4. [Instalação](#instalação)  
-5. [Como Usar](#como-usar)  
+5. [Como Usar em Diferentes Sistemas](#como-usar-em-diferentes-sistemas)  
 6. [Sistema de Logging](#sistema-de-logging)  
 7. [Exemplos de Uso](#exemplos-de-uso)  
-8. [Estrutura do Projeto](#estrutura-do-projeto)  
+8. [Estrutura do Projeto](#estrutura-do-projeto)
 9. [Status do Projeto](#status-do-projeto)  
 10. [Contribuição](#contribuição)  
 
 ---
 
-## Descrição do Projeto
-O **Compilador Java Educacional** é um projeto **completo e funcional** que demonstra todas as fases de um compilador: análise léxica, análise sintática, análise semântica e geração de código.  
-Ele processa código Java básico e gera **bytecode JVM válido** que pode ser executado.
+## 🧠 Descrição do Projeto
+O **Compilador Java Educacional** é um projeto **completo e funcional** que demonstra todas as fases de um compilador:  
+- Análise Léxica  
+- Análise Sintática  
+- Análise Semântica  
+- Geração de Código  
 
-> ✅ **PROJETO COMPLETO E PRONTO PARA USO** - Todas as fases principais implementadas e integradas
+Ele processa código Java básico e gera **bytecode JVM válido**, pronto para execução.  
+Ideal para **aprendizado de compiladores e funcionamento interno da JVM**.
+
+> ✅ **PROJETO COMPLETO E PRONTO PARA USO** – Todas as fases principais implementadas e integradas.
 
 ---
 
-## Funcionalidades
-- **✅ Análise Léxica**: Reconhecimento completo de tokens Java
-- **✅ Análise Sintática**: Parser recursivo construindo AST
-- **✅ Análise Semântica**: Verificação de tipos e escopos
-- **✅ Geração de Código**: Bytecode JVM executável
-- **✅ Sistema de Logging**: Logs detalhados para aprendizado
-- **✅ Modo Verbose**: Visualização completa do processo
+## ⚙️ Funcionalidades
+- ✅ **Análise Léxica** — Reconhecimento completo de tokens Java  
+- ✅ **Análise Sintática** — Parser recursivo que constrói a AST  
+- ✅ **Análise Semântica** — Verificação de tipos e escopos  
+- ✅ **Geração de Código** — Bytecode JVM executável  
+- ✅ **Sistema de Logging** — Logs detalhados para aprendizado  
+- ✅ **Modo Verbose** — Mostra cada etapa da compilação  
 
-### Recursos Totalmente Implementados ✅
+### Recursos Suportados
 - Palavras reservadas: `public`, `class`, `static`, `void`, `main`, `int`, `String`, `if`, `else`, `while`, `for`, `return`
-- Literais: inteiros, strings, booleanos
-- Operadores: `+`, `-`, `*`, `/`, `==`, `!=`, `<`, `>`, `=`
-- Controle de fluxo: `if-else`, `while`, blocos `{}`
-- Declaração de variáveis com inicialização
-- Chamadas de método: `System.out.println()`
-- Sistema completo de escopos e tipos
+- Literais: inteiros, strings, booleanos  
+- Operadores: `+`, `-`, `*`, `/`, `==`, `!=`, `<`, `>`, `=`  
+- Estruturas de controle: `if-else`, `while`, blocos `{}`  
+- Declaração e inicialização de variáveis  
+- Chamadas de método: `System.out.println()`  
+- Sistema completo de **escopos e tipos**
 
 ---
 
-## Pré-requisitos
-- **Java JDK 17+** (OpenJDK ou Oracle JDK)
-- Terminal / Prompt de comando
-- Sistema operacional: Linux, macOS ou Windows (com WSL)
+## 🧩 Pré-requisitos
+
+| Requisito | Versão Recomendada | Observação |
+|------------|-------------------|-------------|
+| **Java JDK** | 17+ | Pode usar OpenJDK ou Oracle JDK |
+| **Terminal / Prompt** | Bash, PowerShell, zsh, etc. | Necessário para executar scripts |
+| **Sistema Operacional** | Linux, macOS, Windows (ou WSL2) | Totalmente compatível com todos |
 
 ---
 
-## Instalação Rápida
+## ⚡ Instalação
 
-### Linux/Windows WSL/macOS
+### Linux / macOS
 ```bash
-# Instalar Java (se necessário)
+# Atualizar pacotes e instalar o Java
 sudo apt update && sudo apt install openjdk-17-jdk -y
+
+# Clonar o repositório
+git clone https://github.com/seuusuario/compiler_java.git
+cd compiler_java
 
 # Compilar o projeto
 ./build.sh
 
-# Ou com logs detalhados
+# Com logs detalhados
 ./build.sh --verbose
 ```
+
+### Windows (via PowerShell)
+```powershell
+# Verificar se o Java está instalado
+java -version
+
+# Clonar o repositório
+git clone https://github.com/seuusuario/compiler_java.git
+cd compiler_java
+
+# Compilar usando o script batch
+.\build.bat
+
+# Ou modo detalhado
+.\build.bat --verbose
+```
+
+💡 **Dica:**  
+Se estiver usando o **Windows com WSL2**, siga os mesmos comandos de Linux.
+
 ---
 
-## 🚀 Compilação e Testes
+## 🧭 Como Usar em Diferentes Sistemas
 
-```
-# Compilar e executar testes
-./build.sh
-
-# Modo detalhado com logs
-./build.sh --verbose
-
-# Executar testes diretamente
-java -cp bin TestPrograms
-
-# Executar testes com logs
-java -cp bin TestPrograms --verbose
-```
-
-----
-
-## 📝 Compilar um Arquivo Java
-
-```
-# Compilar um arquivo Java exemplo
+### 🐧 Linux / macOS
+```bash
+# Compilar e executar um exemplo
 java -cp bin Main examples/HelloWorld.java
 
 # Com logs detalhados
 java -cp bin Main examples/HelloWorld.java --verbose
 
+# Executar testes
+java -cp bin TestPrograms
 ```
-## 🔧 Comandos Avançados
 
+### 🪟 Windows
+```powershell
+# Compilar um exemplo
+java -cp bin Main examples\HelloWorld.java
+
+# Modo verbose
+java -cp bin Main examples\HelloWorld.java --verbose
+
+# Executar testes
+java -cp bin TestPrograms
 ```
-# Compilar manualmente
+
+📘 **Observação:**  
+No Windows, substitua as barras `/` por `\` nos caminhos.
+
+---
+
+## 🧹 Comandos Avançados
+
+```bash
+# Compilar manualmente todos os arquivos Java
 javac -d bin src/util/*.java src/parser/*.java src/lexer/*.java src/semantic/*.java src/codegen/*.java test/*.java src/Main.java
 
 # Limpar arquivos compilados
 rm -rf bin/*
 ```
 
-----
+---
+
 # 🧩 Sistema de Logging
 
 ## Níveis de Log
@@ -120,7 +159,7 @@ rm -rf bin/*
 
 ## 🗣️ Modo Verbose
 
-Ative com `--verbose` para ver todo o processo:
+Ative com `--verbose` para acompanhar todas as etapas:
 
 - Caracteres sendo analisados pelo lexer  
 - Tokens encontrados com posições exatas  
@@ -253,9 +292,18 @@ compiler_java/
 ✅ **COMPLETO E FUNCIONAL**  
 Todas as fases principais implementadas e integradas:
 
-- ✅ **Análise Léxica** - Reconhecimento completo de tokens  
-- ✅ **Análise Sintática** - Parser construindo AST corretamente  
-- ✅ **Análise Semântica** - Verificação de tipos e escopos  
-- ✅ **Geração de Código** - Bytecode JVM válido e executável  
-- ✅ **Sistema de Logging** - Logs detalhados para aprendizado  
-- ✅ **Testes** - Suíte de testes abrangente  
+- ✅ **Análise Léxica** — Reconhecimento completo de tokens  
+- ✅ **Análise Sintática** — Parser construindo AST corretamente  
+- ✅ **Análise Semântica** — Verificação de tipos e escopos  
+- ✅ **Geração de Código** — Bytecode JVM válido e executável  
+- ✅ **Sistema de Logging** — Logs detalhados para aprendizado  
+- ✅ **Testes** — Suíte de testes abrangente  
+
+---
+
+## 🤝 Contribuição
+
+Sinta-se à vontade para contribuir!  
+Você pode abrir uma **issue** ou enviar um **pull request** com melhorias, correções ou novas funcionalidades.
+
+---
