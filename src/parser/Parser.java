@@ -1,6 +1,7 @@
 package parser;
 
 import lexer.Token;
+import parser.TokenType;
 import java.util.*;
 
 public class Parser {
@@ -57,17 +58,24 @@ public class Parser {
         return new ASTNode("ClassDeclaration", className.value, mainMethod);
     }
     
-    private ASTNode parseMainMethod() {
-        consume(TokenType.PUBLIC);
-        consume(TokenType.STATIC);
-        consume(TokenType.VOID);
-        Token mainToken = consume(TokenType.MAIN);
-        consume(TokenType.LPAREN);
-        consume(TokenType.STRING);
-        Token argsToken = consume(TokenType.IDENTIFIER);
-        consume(TokenType.RPAREN);
-        ASTNode block = parseBlock();
-        return new ASTNode("MainMethod", mainToken.value, argsToken.value, block);
+  private ASTNode parseMainMethod() {
+    consume(TokenType.PUBLIC);
+    consume(TokenType.STATIC);
+    consume(TokenType.VOID);
+    Token mainToken = consume(TokenType.MAIN);
+    consume(TokenType.LPAREN);
+    consume(TokenType.STRING);
+    
+    // Suporte a String[] args
+    if (match(TokenType.LBRACKET)) {
+        consume(TokenType.LBRACKET);
+        consume(TokenType.RBRACKET);
+    }
+    
+    Token argsToken = consume(TokenType.IDENTIFIER);
+    consume(TokenType.RPAREN);
+    ASTNode block = parseBlock();
+    return new ASTNode("MainMethod", mainToken.value, argsToken.value, block);
     }
     
     private ASTNode parseBlock() {
@@ -147,7 +155,9 @@ public class Parser {
     
     private ASTNode parseExpressionStatement() {
         ASTNode expr = parseExpression();
-        consume(TokenType.SEMICOLON);
+        if (match(TokenType.SEMICOLON)) {
+            consume(TokenType.SEMICOLON);
+        }
         return new ASTNode("ExpressionStmt", expr);
     }
     
@@ -214,7 +224,19 @@ public class Parser {
             return new ASTNode("StringLiteral", token.value);
         } else if (match(TokenType.IDENTIFIER)) {
             Token token = consume(TokenType.IDENTIFIER);
-            return new ASTNode("Identifier", token.value);
+            ASTNode identifier = new ASTNode("Identifier", token.value);
+            
+            // Processar cadeias de acesso (System.out.println)
+            while (match(TokenType.DOT)) {
+                identifier = parseFieldAccess(identifier);
+            }
+            
+            // Verificar se é uma chamada de método
+            if (match(TokenType.LPAREN)) {
+                return parseMethodCall(identifier);
+            }
+            
+            return identifier;
         } else if (match(TokenType.LPAREN)) {
             consume(TokenType.LPAREN);
             ASTNode expr = parseExpression();
@@ -223,6 +245,28 @@ public class Parser {
         } else {
             throw new RuntimeException("Expressão primária esperada");
         }
+    }
+    
+    private ASTNode parseMethodCall(ASTNode object) {
+        consume(TokenType.LPAREN);
+        List<ASTNode> args = new ArrayList<>();
+        
+        if (!match(TokenType.RPAREN)) {
+            args.add(parseExpression());
+            while (match(TokenType.COMMA)) {
+                consume(TokenType.COMMA);
+                args.add(parseExpression());
+            }
+        }
+        
+        consume(TokenType.RPAREN);
+        return new ASTNode("MethodCall", object, args);
+    }
+    
+    private ASTNode parseFieldAccess(ASTNode object) {
+        consume(TokenType.DOT);
+        Token fieldName = consume(TokenType.IDENTIFIER);
+        return new ASTNode("FieldAccess", object, fieldName.value);
     }
     
     private TokenType lookahead(int offset) {

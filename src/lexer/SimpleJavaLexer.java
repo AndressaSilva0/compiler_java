@@ -151,6 +151,8 @@ public class SimpleJavaLexer {
             case ')': tokens.add(new Token(TokenType.RPAREN, ")", line, column)); break;
             case '{': tokens.add(new Token(TokenType.LBRACE, "{", line, column)); break;
             case '}': tokens.add(new Token(TokenType.RBRACE, "}", line, column)); break;
+            case '[': tokens.add(new Token(TokenType.LBRACKET, "[", line, column)); break;
+            case ']': tokens.add(new Token(TokenType.RBRACKET, "]", line, column)); break;
             case ';': tokens.add(new Token(TokenType.SEMICOLON, ";", line, column)); break;
             case ',': tokens.add(new Token(TokenType.COMMA, ",", line, column)); break;
             case '.': tokens.add(new Token(TokenType.DOT, ".", line, column)); break;

@@ -17,10 +17,11 @@ public enum TokenType {
     PLUS, MINUS, MULTIPLY, DIVIDE,
     ASSIGN, EQUALS, NOT_EQUALS,
     LESS_THAN, GREATER_THAN,
+    AND, OR,
     
     // Delimitadores
     LPAREN, RPAREN, LBRACE, RBRACE,
-    SEMICOLON, COMMA, DOT,
+    LBRACKET, RBRACKET, SEMICOLON, COMMA, DOT,
     
     // Outros
     UNKNOWN, EOF
