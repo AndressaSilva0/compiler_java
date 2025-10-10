@@ -122,36 +122,49 @@ java -cp bin TestPrograms --verbose
 ### ✅ Implementado
 
 **Análise Léxica:**
-- Palavras reservadas: `public`, `class`, `static`, `void`, `int`, `String`, etc.
-- Literais: inteiros, strings, booleanos
-- Operadores: `+`, `-`, `*`, `/`, `==`, `!=`, `<`, `>`
-- Delimitadores: `()`, `{}`, `[]`, `;`, `,`, `.`
-- Comentários: `//` e `/* */`
+- ✅ 54 tipos de tokens suportados
+- ✅ Palavras reservadas: `public`, `class`, `static`, `void`, `int`, `String`, `if`, `while`, etc.
+- ✅ Literais: inteiros, strings, booleanos
+- ✅ Operadores: `+`, `-`, `*`, `/`, `==`, `!=`, `<`, `>`, `&&`, `||`
+- ✅ Delimitadores: `()`, `{}`, `[]`, `;`, `,`, `.`
+- ✅ Comentários: `//` e `/* */`
+- ✅ Reconhecimento de cadeias de acesso (`System.out.println`)
+
+**Análise Sintática:**
+- ✅ Parser funcional com AST
+- ✅ Suporte a expressões complexas
+- ✅ Chamadas de método aninhadas
+- ✅ Controle de fluxo (`if`, `while`)
+- ✅ Declaração de variáveis
 
 **Análise Semântica:**
-- Verificação de tipos básica
-- Detecção de variáveis não declaradas
-- Validação de operações aritméticas
-- Sistema de escopos
+- ✅ Verificação de tipos completa
+- ✅ Detecção de variáveis não declaradas
+- ✅ Validação de operações aritméticas
+- ✅ Sistema de escopos aninhados
+- ✅ Verificação de compatibilidade de tipos
 
 **Geração de Código:**
-- Bytecode JVM válido
-- Instruções básicas de stack
-- Controle de fluxo simples
-- Estrutura de classe completa
+- ✅ Bytecode JVM válido e executável
+- ✅ Instruções de stack completas
+- ✅ Controle de fluxo com labels
+- ✅ Estrutura de classe completa
+- ✅ Suporte a chamadas de método
 
-### ❌ Não Implementado
+### 🔄 Recursos Avançados (Futuros)
 
-**Recursos Avançados:**
+**Melhorias Planejadas:**
 - Herança (`extends`, `implements`)
 - Interfaces
 - Generics (`<T>`)
-- Arrays
+- Arrays multidimensionais
 - Exceções (`try-catch-finally`)
 - Modificadores (`private`, `protected`, `final`)
 - Métodos customizados
 - Múltiplas classes
-- Parser integrado
+- Parser Bison/Yacc integrado
+- Otimizações de código
+- Análise de fluxo de dados
 
 ## 🔍 Sistema de Logging
 
