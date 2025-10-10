@@ -1,12 +1,7 @@
 public class HelloWorld {
     public static void main(String[] args) {
-        int x = 10;
-        String message = "Hello, World!";
-        
+        int x = 5;
+        String message = "Hello";
         System.out.println(message);
-        
-        if (x > 5) {
-            System.out.println("x é maior que 5");
-        }
     }
 }
