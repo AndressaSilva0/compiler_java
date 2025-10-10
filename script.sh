@@ -5,7 +5,7 @@ echo "🔄 Gerando lexer com Flex..."
 flex lexer.l
 
 echo "🔄 Compilando com GCC..."
-gcc -o analisador-lex lex.yy.c test.c -lfl
+gcc -o analisador-lex lex.yy.c -lfl
 
 if [ $? -eq 0 ]; then
     echo "✅ Compilação concluída!"

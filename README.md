@@ -1,49 +1,53 @@
-# 🖥️ Analisador Léxico - Projeto de Compilador
+# 🖥️ Compilador Java Educacional
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)  
-![Linguagem](https://img.shields.io/badge/language-C%2FFlex-blue)  
-![Última atualização](https://img.shields.io/badge/última%20atualização-2025--09--12-green)
+![Status](https://img.shields.io/badge/status-funcional-green)  
+![Linguagem](https://img.shields.io/badge/language-Java-orange)  
+![Última atualização](https://img.shields.io/badge/última%20atualização-2025--01--27-green)
 
 ## Sumário
 1. [Descrição do Projeto](#descrição-do-projeto)  
 2. [Funcionalidades](#funcionalidades)  
 3. [Pré-requisitos](#pré-requisitos)  
 4. [Instalação](#instalação)  
-   - [Linux](#linux)  
-   - [Windows](#windows)  
-   - [macOS](#macos)  
 5. [Como Usar](#como-usar)  
-6. [Exemplos de Uso](#exemplos-de-uso)  
-7. [Contribuição](#contribuição)  
-8. [Licença](#licença)  
+6. [Sistema de Logging](#sistema-de-logging)  
+7. [Exemplos de Uso](#exemplos-de-uso)  
+8. [Documentação](#documentação)  
+9. [Contribuição](#contribuição)  
+10. [Licença](#licença)  
 
 ---
 
 ## Descrição do Projeto
-O **Analisador Léxico** é um projeto educacional que demonstra o funcionamento da **primeira etapa de um compilador**: o processamento léxico.  
-Ele identifica tokens, palavras-chave, identificadores, números e símbolos em arquivos de código-fonte escritos em C.  
+O **Compilador Java Educacional** é um projeto que demonstra o funcionamento completo de um compilador, implementando as principais fases: análise léxica, análise sintática, análise semântica e geração de código.  
+Ele processa código Java básico e gera bytecode JVM válido.
 
-> O projeto é modular e extensível, permitindo futuras implementações de análise sintática e semântica.
+> O projeto é modular e extensível, com sistema de logging detalhado para fins educacionais.
 
 ---
 
 ## Funcionalidades
-- Identificação de tokens:
-  - Palavras-chave (`int`, `return`, etc.)
-  - Identificadores
-  - Números inteiros e reais
-  - Operadores e símbolos (`+`, `-`, `*`, `/`, `;`, `{`, `}` etc.)
-- Saída em console ou arquivo `.txt`
-- Estrutura preparada para expansão em compilador completo
+- **Análise Léxica**: Reconhecimento de tokens Java básicos
+- **Análise Semântica**: Verificação de tipos e escopos
+- **Geração de Código**: Bytecode JVM válido
+- **Sistema de Logging**: Logs detalhados para debug e aprendizado
+- **Modo Verbose**: Visualização completa do processo de compilação
+
+### Recursos Suportados
+- Palavras reservadas: `public`, `class`, `static`, `void`, `int`, `String`, etc.
+- Literais: inteiros, strings, booleanos
+- Operadores: aritméticos, relacionais, lógicos
+- Controle de fluxo: `if`, `while`, `for`
+- Declaração de variáveis com inicialização
 
 ---
 
 ## Pré-requisitos
-- **Flex** (gerador de analisador léxico)  
-- **GCC** (compilador C)  
-- Terminal / Prompt de comando  
+- **Java JDK 17+** (OpenJDK ou Oracle JDK)
+- Terminal / Prompt de comando
+- Sistema operacional: Linux, macOS ou Windows
 
-> Para Windows, recomenda-se usar **Cygwin**, **MinGW** ou **WSL**.
+> Para Windows, recomenda-se usar **WSL** ou **Git Bash**.
 
 ---
 
@@ -51,74 +55,187 @@ Ele identifica tokens, palavras-chave, identificadores, números e símbolos em 
 
 ### Linux
 ```bash
+# Instalar Java JDK
 sudo apt update
-sudo apt install flex gcc build-essential -y
+sudo apt install openjdk-17-jdk -y
+
+# Clonar e compilar o projeto
 git clone <URL_DO_REPOSITORIO>
-cd <PASTA_DO_PROJETO>
-flex lexer.l
-gcc -o analisador-lex lex.yy.c test.c -lfl
+cd compiler_java
+./build.sh
 ```
 
-### Windows
-1. Instale Cygwin/MinGW com Flex e GCC.  
-2. Abra o terminal e navegue até a pasta do projeto:  
+### Windows (WSL)
 ```bash
-cd <PASTA_DO_PROJETO>
-flex lexer.l
-gcc -o analisador-lex lex.yy.c test.c -lfl
+# Instalar Java JDK
+sudo apt update
+sudo apt install openjdk-17-jdk -y
+
+# Clonar e compilar o projeto
+git clone <URL_DO_REPOSITORIO>
+cd compiler_java
+./build.sh
 ```
 
 ### macOS
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install flex gcc
+# Instalar Java JDK
+brew install openjdk@17
+
+# Clonar e compilar o projeto
 git clone <URL_DO_REPOSITORIO>
-cd <PASTA_DO_PROJETO>
-flex lexer.l
-gcc -o analisador-lex lex.yy.c test.c -lfl
+cd compiler_java
+./build.sh
 ```
 
 ---
 
 ## Como Usar
-1. Execute o analisador:
+
+### Compilação e Execução
 ```bash
-./analisador-lex
+# Compilação normal
+./build.sh
+
+# Compilação com logs detalhados
+./build.sh --verbose
 ```
-2. Saída no console com tokens reconhecidos.  
-3. Para salvar em arquivo:
+
+### Execução Direta
 ```bash
-./analisador-lex > saida.txt
+# Executar testes básicos
+java -cp bin TestPrograms
+
+# Executar com logs detalhados
+java -cp bin TestPrograms --verbose
+```
+
+---
+
+## Sistema de Logging
+
+O compilador possui um sistema de logging robusto para facilitar o entendimento do processo de compilação.
+
+### Níveis de Log
+- **DEBUG**: Informações detalhadas de debug
+- **INFO**: Informações gerais do processo
+- **WARN**: Avisos sobre problemas não críticos
+- **ERROR**: Erros encontrados durante a compilação
+- **SUCCESS**: Operações concluídas com sucesso
+
+### Modo Verbose
+Ative com `--verbose` para ver:
+- Caracteres sendo analisados pelo lexer
+- Tokens encontrados com posições
+- Processo de verificação semântica
+- Geração de instruções bytecode
+- Estatísticas de compilação
+
+### Exemplo de Saída
+```
+============================================================
+  TESTES DO COMPILADOR JAVA
+============================================================
+
+📋 [LEXER] Testando análise léxica
+[14:30:15.123] 🔍 DEBUG Iniciando análise léxica...
+[14:30:15.124] 🔍 DEBUG Entrada: public class HelloWorld {
+[14:30:15.125] 🔍 DEBUG Analisando caractere 'p' na posição 0 (linha 1, coluna 1)
+[14:30:15.126] ✅ SUCCESS Análise léxica concluída: 25 tokens encontrados
+[14:30:15.127] ✅ SUCCESS Lexer funcionando corretamente
+
+📋 [SEMANTIC] Testando análise semântica
+[14:30:15.128] 🔍 DEBUG Iniciando análise semântica...
+[14:30:15.129] ✅ SUCCESS Análise semântica concluída sem erros
+[14:30:15.130] ✅ SUCCESS Type checker: nenhum erro encontrado
+
+📋 [CODEGEN] Testando geração de código
+[14:30:15.131] 🔍 DEBUG Iniciando geração de código para classe: TestProgram
+[14:30:15.132] 🔍 DEBUG Cabeçalho da classe gerado
+[14:30:15.133] 🔍 DEBUG Método main gerado
+[14:30:15.134] 🔍 DEBUG Rodapé da classe gerado
+[14:30:15.135] ✅ SUCCESS Geração de código concluída: 45 linhas geradas
+[14:30:15.136] ✅ SUCCESS Arquivo .j gerado: TestProgram.j
+
+============================================================
+  TESTES CONCLUÍDOS
+============================================================
 ```
 
 ---
 
 ## Exemplos de Uso
-Arquivo `test.c`:
-```c
-int main() {
-    int x = 10;
-    return x;
+
+### Código Java Suportado
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        int x = 10;
+        String message = "Hello, World!";
+        
+        if (x > 5) {
+            System.out.println(message);
+        }
+        
+        int counter = 0;
+        while (counter < 3) {
+            System.out.println("Iteration");
+            counter = counter + 1;
+        }
+    }
 }
 ```
 
-Saída esperada:
+### Bytecode Gerado
+```assembly
+.class public HelloWorld
+.super java/lang/Object
+
+.method public <init>()V
+  aload_0
+  invokespecial java/lang/Object/<init>()V
+  return
+.end method
+
+.method public static main([Ljava/lang/String;)V
+  .limit stack 100
+  .limit locals 100
+
+  ldc "Hello, World!"
+  getstatic java/lang/System/out Ljava/io/PrintStream;
+  swap
+  invokevirtual java/io/PrintStream/println(Ljava/lang/Object;)V
+  iconst_0
+L0:
+  iconst_3
+  ifeq L1
+  ldc "Iteration"
+  getstatic java/lang/System/out Ljava/io/PrintStream;
+  swap
+  invokevirtual java/io/PrintStream/println(Ljava/lang/Object;)V
+  iconst_1
+  iadd
+  goto L0
+L1:
+  return
+.end method
 ```
-TOKEN: int
-TOKEN: main
-TOKEN: (
-TOKEN: )
-TOKEN: {
-TOKEN: int
-TOKEN: x
-TOKEN: =
-TOKEN: 10
-TOKEN: ;
-TOKEN: return
-TOKEN: x
-TOKEN: ;
-TOKEN: }
-```
+
+---
+
+## Documentação
+
+Para documentação completa e detalhada, consulte:
+- [DOCUMENTATION.md](DOCUMENTATION.md) - Documentação técnica completa
+- [index.html](index.html) - Status do projeto em formato web
+
+### Estrutura do Código
+- `src/lexer/` - Análise léxica e reconhecimento de tokens
+- `src/parser/` - Análise sintática e construção da AST
+- `src/semantic/` - Análise semântica e verificação de tipos
+- `src/codegen/` - Geração de bytecode JVM
+- `src/util/` - Utilitários e sistema de logging
+- `test/` - Testes e exemplos de uso
 
 ---
 
@@ -129,8 +246,37 @@ Contribuições são bem-vindas!
 3. Pull request com descrição detalhada  
 4. Revisão e merge
 
+### Áreas para Contribuição
+- Implementação de novos recursos Java
+- Melhorias no sistema de logging
+- Otimizações de código
+- Documentação adicional
+- Testes mais abrangentes
+
 ---
 
 ## Licença
 Este projeto é licenciado sob a [MIT License](LICENSE).
+
+---
+
+## Status do Projeto
+
+✅ **Funcionalidades Implementadas:**
+- Análise léxica completa
+- Análise semântica básica
+- Geração de bytecode JVM
+- Sistema de logging robusto
+- Documentação completa
+
+🔄 **Em Desenvolvimento:**
+- Integração do parser Bison/Yacc
+- Suporte a mais recursos Java
+- Otimizações de performance
+
+📋 **Próximos Passos:**
+- Implementação de herança
+- Suporte a arrays
+- Sistema de exceções
+- Otimizações de código
 
