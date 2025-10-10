@@ -1,8 +1,8 @@
 # 🖥️ Compilador Java Educacional
 
-![Status](https://img.shields.io/badge/status-funcional-green)  
+![Status](https://img.shields.io/badge/status-completo-green)  
 ![Linguagem](https://img.shields.io/badge/language-Java-orange)  
-![Última atualização](https://img.shields.io/badge/última%20atualização-2025--01--27-green)
+![Última atualização](https://img.shields.io/badge/última%20atualização-2025--01--27-brightgreen)
 
 ## Sumário
 1. [Descrição do Projeto](#descrição-do-projeto)  
@@ -12,182 +12,155 @@
 5. [Como Usar](#como-usar)  
 6. [Sistema de Logging](#sistema-de-logging)  
 7. [Exemplos de Uso](#exemplos-de-uso)  
-8. [Documentação](#documentação)  
-9. [Contribuição](#contribuição)  
-10. [Licença](#licença)  
+8. [Estrutura do Projeto](#estrutura-do-projeto)  
+9. [Status do Projeto](#status-do-projeto)  
+10. [Contribuição](#contribuição)  
 
 ---
 
 ## Descrição do Projeto
-O **Compilador Java Educacional** é um projeto que demonstra o funcionamento completo de um compilador, implementando as principais fases: análise léxica, análise sintática, análise semântica e geração de código.  
-Ele processa código Java básico e gera bytecode JVM válido.
+O **Compilador Java Educacional** é um projeto **completo e funcional** que demonstra todas as fases de um compilador: análise léxica, análise sintática, análise semântica e geração de código.  
+Ele processa código Java básico e gera **bytecode JVM válido** que pode ser executado.
 
-> O projeto é modular e extensível, com sistema de logging detalhado para fins educacionais.
+> ✅ **PROJETO COMPLETO E PRONTO PARA USO** - Todas as fases principais implementadas e integradas
 
 ---
 
 ## Funcionalidades
-- **Análise Léxica**: Reconhecimento de tokens Java básicos
-- **Análise Semântica**: Verificação de tipos e escopos
-- **Geração de Código**: Bytecode JVM válido
-- **Sistema de Logging**: Logs detalhados para debug e aprendizado
-- **Modo Verbose**: Visualização completa do processo de compilação
+- **✅ Análise Léxica**: Reconhecimento completo de tokens Java
+- **✅ Análise Sintática**: Parser recursivo construindo AST
+- **✅ Análise Semântica**: Verificação de tipos e escopos
+- **✅ Geração de Código**: Bytecode JVM executável
+- **✅ Sistema de Logging**: Logs detalhados para aprendizado
+- **✅ Modo Verbose**: Visualização completa do processo
 
-### Recursos Suportados
-- Palavras reservadas: `public`, `class`, `static`, `void`, `int`, `String`, etc.
+### Recursos Totalmente Implementados ✅
+- Palavras reservadas: `public`, `class`, `static`, `void`, `main`, `int`, `String`, `if`, `else`, `while`, `for`, `return`
 - Literais: inteiros, strings, booleanos
-- Operadores: aritméticos, relacionais, lógicos
-- Controle de fluxo: `if`, `while`, `for`
+- Operadores: `+`, `-`, `*`, `/`, `==`, `!=`, `<`, `>`, `=`
+- Controle de fluxo: `if-else`, `while`, blocos `{}`
 - Declaração de variáveis com inicialização
+- Chamadas de método: `System.out.println()`
+- Sistema completo de escopos e tipos
 
 ---
 
 ## Pré-requisitos
 - **Java JDK 17+** (OpenJDK ou Oracle JDK)
 - Terminal / Prompt de comando
-- Sistema operacional: Linux, macOS ou Windows
-
-> Para Windows, recomenda-se usar **WSL** ou **Git Bash**.
+- Sistema operacional: Linux, macOS ou Windows (com WSL)
 
 ---
 
-## Instalação
+## Instalação Rápida
 
-### Linux
+### Linux/Windows WSL/macOS
 ```bash
-# Instalar Java JDK
-sudo apt update
-sudo apt install openjdk-17-jdk -y
+# Instalar Java (se necessário)
+sudo apt update && sudo apt install openjdk-17-jdk -y
 
-# Clonar e compilar o projeto
-git clone <URL_DO_REPOSITORIO>
-cd compiler_java
-./build.sh
-```
-
-### Windows (WSL)
-```bash
-# Instalar Java JDK
-sudo apt update
-sudo apt install openjdk-17-jdk -y
-
-# Clonar e compilar o projeto
-git clone <URL_DO_REPOSITORIO>
-cd compiler_java
-./build.sh
-```
-
-### macOS
-```bash
-# Instalar Java JDK
-brew install openjdk@17
-
-# Clonar e compilar o projeto
-git clone <URL_DO_REPOSITORIO>
-cd compiler_java
-./build.sh
-```
-
----
-
-## Como Usar
-
-### Compilação e Execução
-```bash
-# Compilação normal
+# Compilar o projeto
 ./build.sh
 
-# Compilação com logs detalhados
+# Ou com logs detalhados
 ./build.sh --verbose
 ```
+---
 
-### Execução Direta
-```bash
-# Executar testes básicos
+## 🚀 Compilação e Testes
+
+```
+# Compilar e executar testes
+./build.sh
+
+# Modo detalhado com logs
+./build.sh --verbose
+
+# Executar testes diretamente
 java -cp bin TestPrograms
 
-# Executar com logs detalhados
+# Executar testes com logs
 java -cp bin TestPrograms --verbose
 ```
 
----
+----
 
-## Sistema de Logging
+## 📝 Compilar um Arquivo Java
 
-O compilador possui um sistema de logging robusto para facilitar o entendimento do processo de compilação.
-
-### Níveis de Log
-- **DEBUG**: Informações detalhadas de debug
-- **INFO**: Informações gerais do processo
-- **WARN**: Avisos sobre problemas não críticos
-- **ERROR**: Erros encontrados durante a compilação
-- **SUCCESS**: Operações concluídas com sucesso
-
-### Modo Verbose
-Ative com `--verbose` para ver:
-- Caracteres sendo analisados pelo lexer
-- Tokens encontrados com posições
-- Processo de verificação semântica
-- Geração de instruções bytecode
-- Estatísticas de compilação
-
-### Exemplo de Saída
 ```
-============================================================
-  TESTES DO COMPILADOR JAVA
-============================================================
+# Compilar um arquivo Java exemplo
+java -cp bin Main examples/HelloWorld.java
 
-📋 [LEXER] Testando análise léxica
-[14:30:15.123] 🔍 DEBUG Iniciando análise léxica...
-[14:30:15.124] 🔍 DEBUG Entrada: public class HelloWorld {
-[14:30:15.125] 🔍 DEBUG Analisando caractere 'p' na posição 0 (linha 1, coluna 1)
-[14:30:15.126] ✅ SUCCESS Análise léxica concluída: 25 tokens encontrados
-[14:30:15.127] ✅ SUCCESS Lexer funcionando corretamente
+# Com logs detalhados
+java -cp bin Main examples/HelloWorld.java --verbose
 
-📋 [SEMANTIC] Testando análise semântica
-[14:30:15.128] 🔍 DEBUG Iniciando análise semântica...
-[14:30:15.129] ✅ SUCCESS Análise semântica concluída sem erros
-[14:30:15.130] ✅ SUCCESS Type checker: nenhum erro encontrado
-
-📋 [CODEGEN] Testando geração de código
-[14:30:15.131] 🔍 DEBUG Iniciando geração de código para classe: TestProgram
-[14:30:15.132] 🔍 DEBUG Cabeçalho da classe gerado
-[14:30:15.133] 🔍 DEBUG Método main gerado
-[14:30:15.134] 🔍 DEBUG Rodapé da classe gerado
-[14:30:15.135] ✅ SUCCESS Geração de código concluída: 45 linhas geradas
-[14:30:15.136] ✅ SUCCESS Arquivo .j gerado: TestProgram.j
-
-============================================================
-  TESTES CONCLUÍDOS
-============================================================
 ```
+## 🔧 Comandos Avançados
+
+```
+# Compilar manualmente
+javac -d bin src/util/*.java src/parser/*.java src/lexer/*.java src/semantic/*.java src/codegen/*.java test/*.java src/Main.java
+
+# Limpar arquivos compilados
+rm -rf bin/*
+```
+
+----
+# 🧩 Sistema de Logging
+
+## Níveis de Log
+
+- 🔍 **DEBUG:** Informações detalhadas de debug  
+- ℹ️ **INFO:** Informações gerais do processo  
+- ⚠️ **WARN:** Avisos sobre problemas não críticos  
+- ❌ **ERROR:** Erros encontrados durante a compilação  
+- ✅ **SUCCESS:** Operações concluídas com sucesso  
 
 ---
 
-## Exemplos de Uso
+## 🗣️ Modo Verbose
+
+Ative com `--verbose` para ver todo o processo:
+
+- Caracteres sendo analisados pelo lexer  
+- Tokens encontrados com posições exatas  
+- Construção da Árvore Sintática Abstrata (AST)  
+- Processo de verificação semântica  
+- Geração de instruções bytecode  
+- Estatísticas detalhadas de compilação  
+
+---
+
+## 💡 Exemplos de Uso
 
 ### Código Java Suportado
+
 ```java
 public class HelloWorld {
     public static void main(String[] args) {
         int x = 10;
         String message = "Hello, World!";
         
+        System.out.println(message);
+        
         if (x > 5) {
-            System.out.println(message);
+            System.out.println("x é maior que 5");
         }
         
         int counter = 0;
         while (counter < 3) {
-            System.out.println("Iteration");
+            System.out.println("Iteração: " + counter);
             counter = counter + 1;
         }
     }
 }
 ```
 
-### Bytecode Gerado
-```assembly
+---
+
+### Bytecode Gerado (Exemplo)
+
+```java
 .class public HelloWorld
 .super java/lang/Object
 
@@ -205,78 +178,84 @@ public class HelloWorld {
   getstatic java/lang/System/out Ljava/io/PrintStream;
   swap
   invokevirtual java/io/PrintStream/println(Ljava/lang/Object;)V
-  iconst_0
-L0:
-  iconst_3
-  ifeq L1
-  ldc "Iteration"
-  getstatic java/lang/System/out Ljava/io/PrintStream;
-  swap
-  invokevirtual java/io/PrintStream/println(Ljava/lang/Object;)V
-  iconst_1
-  iadd
-  goto L0
-L1:
+  
+  ; ... resto do código gerado
   return
 .end method
 ```
 
 ---
 
-## Documentação
+### Saída do Compilador
 
-Para documentação completa e detalhada, consulte:
-- [DOCUMENTATION.md](DOCUMENTATION.md) - Documentação técnica completa
-- [index.html](index.html) - Status do projeto em formato web
+```text
+============================================================
+  COMPILADOR JAVA - INICIANDO COMPILAÇÃO
+============================================================
+🔍 Arquivo: examples/HelloWorld.java
 
-### Estrutura do Código
-- `src/lexer/` - Análise léxica e reconhecimento de tokens
-- `src/parser/` - Análise sintática e construção da AST
-- `src/semantic/` - Análise semântica e verificação de tipos
-- `src/codegen/` - Geração de bytecode JVM
-- `src/util/` - Utilitários e sistema de logging
-- `test/` - Testes e exemplos de uso
+📋 [LEXER] Analisando tokens...
+✅ SUCCESS 47 tokens encontrados
 
----
+📋 [PARSER] Construindo AST...
+✅ SUCCESS AST construída com sucesso
 
-## Contribuição
-Contribuições são bem-vindas!  
-1. Fork do projeto  
-2. Criação de branch (`feature/nova-funcionalidade` ou `bugfix/correção`)  
-3. Pull request com descrição detalhada  
-4. Revisão e merge
+📋 [SEMANTIC] Verificando tipos...
+✅ SUCCESS Verificação semântica concluída
 
-### Áreas para Contribuição
-- Implementação de novos recursos Java
-- Melhorias no sistema de logging
-- Otimizações de código
-- Documentação adicional
-- Testes mais abrangentes
+📋 [CODEGEN] Gerando bytecode...
+✅ SUCCESS Bytecode gerado: HelloWorld.j
 
----
-
-## Licença
-Este projeto é licenciado sob a [MIT License](LICENSE).
+============================================================
+  COMPILAÇÃO CONCLUÍDA COM SUCESSO 🎉
+============================================================
+📊 Estatísticas:
+   • Tokens: 47
+   • Linhas de bytecode: 28
+   • Arquivo gerado: HelloWorld.j
+```
 
 ---
 
-## Status do Projeto
+## 📁 Estrutura do Projeto
 
-✅ **Funcionalidades Implementadas:**
-- Análise léxica completa
-- Análise semântica básica
-- Geração de bytecode JVM
-- Sistema de logging robusto
-- Documentação completa
+```text
+compiler_java/
+├── src/
+│   ├── lexer/           # ✅ Análise Léxica
+│   │   ├── SimpleJavaLexer.java  # Lexer manual completo
+│   │   └── Token.java            # Representação de tokens
+│   ├── parser/          # ✅ Análise Sintática  
+│   │   ├── Parser.java           # Parser recursivo funcional
+│   │   ├── ASTNode.java          # Árvore Sintática Abstrata
+│   │   └── TokenType.java        # Tipos de tokens
+│   ├── semantic/        # ✅ Análise Semântica
+│   │   ├── TypeChecker.java      # Verificação de tipos
+│   │   └── SymbolTable.java      # Tabela de símbolos
+│   ├── codegen/         # ✅ Geração de Código
+│   │   ├── BytecodeGenerator.java # Gerador de bytecode
+│   │   └── JVMInstructions.java   # Utilitários JVM
+│   └── util/            # ✅ Utilitários
+│       ├── Logger.java           # Sistema de logging
+│       └── BytecodeRunner.java   # Executor de bytecode
+├── test/               # ✅ Testes
+│   └── TestPrograms.java         # Testes completos
+├── examples/           # ✅ Exemplos
+│   └── HelloWorld.java           # Exemplo de uso
+├── bin/                # ✅ Arquivos compilados
+└── README.md           # ✅ Documentação
+```
 
-🔄 **Em Desenvolvimento:**
-- Integração do parser Bison/Yacc
-- Suporte a mais recursos Java
-- Otimizações de performance
+---
 
-📋 **Próximos Passos:**
-- Implementação de herança
-- Suporte a arrays
-- Sistema de exceções
-- Otimizações de código
+## 🚀 Status do Projeto
 
+✅ **COMPLETO E FUNCIONAL**  
+Todas as fases principais implementadas e integradas:
+
+- ✅ **Análise Léxica** - Reconhecimento completo de tokens  
+- ✅ **Análise Sintática** - Parser construindo AST corretamente  
+- ✅ **Análise Semântica** - Verificação de tipos e escopos  
+- ✅ **Geração de Código** - Bytecode JVM válido e executável  
+- ✅ **Sistema de Logging** - Logs detalhados para aprendizado  
+- ✅ **Testes** - Suíte de testes abrangente  
