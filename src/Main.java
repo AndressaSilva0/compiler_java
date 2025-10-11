@@ -1,9 +1,7 @@
 import lexer.SimpleJavaLexer;
 import lexer.Token;
-import parser.Parser;
+import parser.SimpleJavaParser;
 import parser.ASTNode;
-import semantic.TypeChecker;
-import codegen.BytecodeGenerator;
 import util.Logger;
 import java.io.*;
 import java.util.*;
@@ -24,7 +22,7 @@ public class Main {
             Logger.setLevel(Logger.Level.DEBUG);
         }
         
-        Logger.separator("COMPILADOR JAVA - INICIANDO COMPILAÇÃO");
+        Logger.separator("COMPILADOR JAVA - ANÁLISE LÉXICA E SINTÁTICA");
         System.out.println("🔍 Arquivo: " + filename);
         
         try {
@@ -38,44 +36,36 @@ public class Main {
             List<Token> tokens = lexer.tokenize();
             Logger.success("✓ " + tokens.size() + " tokens encontrados");
             
+            if (verbose) {
+                Logger.info("📋 Tokens encontrados:");
+                for (int i = 0; i < Math.min(tokens.size(), 20); i++) {
+                    System.out.println("   " + tokens.get(i));
+                }
+                if (tokens.size() > 20) {
+                    System.out.println("   ... e mais " + (tokens.size() - 20) + " tokens");
+                }
+            }
+            
             // 3. Análise sintática
             Logger.step("PARSER", "Construindo AST...");
-            Parser parser = new Parser(tokens);
-            ASTNode ast = parser.getAST();
+            SimpleJavaParser parser = new SimpleJavaParser(tokens);
+            ASTNode ast = parser.parse();
             Logger.success("✓ AST construída com sucesso");
             
-            // 4. Análise semântica
-            Logger.step("SEMANTIC", "Verificando tipos...");
-            TypeChecker typeChecker = new TypeChecker();
-            List<String> errors = typeChecker.check(ast);
-            
-            if (!errors.isEmpty()) {
-                Logger.error("Erros encontrados:");
-                for (String error : errors) {
-                    System.out.println("  • " + error);
-                }
-                return;
+            // Exibir informações da AST
+            if (verbose) {
+                Logger.info("📊 Estrutura da AST:");
+                printAST(ast, 0);
             }
-            Logger.success("✓ Verificação semântica concluída");
             
-            // 5. Geração de código
-            Logger.step("CODEGEN", "Gerando bytecode...");
-            String className = extractClassName(sourceCode);
-            BytecodeGenerator generator = new BytecodeGenerator(className);
-            String bytecode = generator.generate(ast);
-            
-            String outputFile = className + ".j";
-            generator.writeToFile(outputFile);
-            Logger.success("✓ Bytecode gerado: " + outputFile);
-            
-            Logger.separator("COMPILAÇÃO CONCLUÍDA COM SUCESSO 🎉");
+            Logger.separator("ANÁLISE CONCLUÍDA COM SUCESSO 🎉");
             System.out.println("📊 Estatísticas:");
-            System.out.println("   • Tokens: " + tokens.size());
-            System.out.println("   • Linhas de bytecode: " + bytecode.split("\n").length);
-            System.out.println("   • Arquivo gerado: " + outputFile);
+            System.out.println("   • Análise léxica: ✓ " + tokens.size() + " tokens");
+            System.out.println("   • Análise sintática: ✓ Concluída");
+            System.out.println("   • AST gerada: ✓ " + countNodes(ast) + " nós");
             
         } catch (Exception e) {
-            Logger.error("Erro durante a compilação: " + e.getMessage());
+            Logger.error("Erro durante a análise: " + e.getMessage());
             if (verbose) {
                 e.printStackTrace();
             }
@@ -93,19 +83,28 @@ public class Main {
         return content.toString();
     }
     
-    private static String extractClassName(String sourceCode) {
-        // Extrai o nome da classe do código fonte
-        String[] lines = sourceCode.split("\n");
-        for (String line : lines) {
-            if (line.contains("class") && line.contains("{")) {
-                String[] parts = line.split("\\s+");
-                for (int i = 0; i < parts.length; i++) {
-                    if (parts[i].equals("class") && i + 1 < parts.length) {
-                        return parts[i + 1].replace("{", "").trim();
-                    }
-                }
-            }
+    private static void printAST(ASTNode node, int depth) {
+        if (node == null) return;
+        
+        StringBuilder indent = new StringBuilder();
+        for (int i = 0; i < depth; i++) {
+            indent.append("  ");
         }
-        return "Output";
+        
+        System.out.println(indent + "├─ " + node.getType() + ": " + node.getValue());
+        
+        for (ASTNode child : node.getChildren()) {
+            printAST(child, depth + 1);
+        }
+    }
+    
+    private static int countNodes(ASTNode node) {
+        if (node == null) return 0;
+        
+        int count = 1;
+        for (ASTNode child : node.getChildren()) {
+            count += countNodes(child);
+        }
+        return count;
     }
 }

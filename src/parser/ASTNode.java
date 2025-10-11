@@ -41,6 +41,31 @@ public class ASTNode {
         return children.size();
     }
     
+    public String getType() {
+        return type;
+    }
+    
+    public String getValue() {
+        if (children.isEmpty()) {
+            return "";
+        }
+        Object firstChild = children.get(0);
+        if (firstChild instanceof String) {
+            return (String) firstChild;
+        }
+        return firstChild.toString();
+    }
+    
+    public List<ASTNode> getChildren() {
+        List<ASTNode> astChildren = new ArrayList<>();
+        for (Object child : children) {
+            if (child instanceof ASTNode) {
+                astChildren.add((ASTNode) child);
+            }
+        }
+        return astChildren;
+    }
+    
     @Override
     public String toString() {
         return toString(0);

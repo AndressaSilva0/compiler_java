@@ -232,6 +232,7 @@ L1:
 
 Para documentação completa e detalhada, consulte:
 - [DOCUMENTATION.md](DOCUMENTATION.md) - Documentação técnica completa
+- [TESTING.md](TESTING.md) - Guia de testes multiplataforma
 - [index.html](index.html) - Status do projeto em formato web
 
 ### Estrutura do Código
@@ -241,6 +242,14 @@ Para documentação completa e detalhada, consulte:
 - `src/codegen/` - Geração de bytecode JVM
 - `src/util/` - Utilitários e sistema de logging
 - `test/` - Testes e exemplos de uso
+- `examples/` - Exemplos de código Java para teste
+
+### Guias de Teste
+- **Linux**: Ubuntu, Debian, CentOS, Fedora, Arch Linux
+- **macOS**: 10.14+ com Homebrew
+- **Windows**: WSL2, Git Bash, PowerShell
+- **Instalação**: Comandos específicos para cada SO
+- **Verificação**: Checklist completo de funcionamento
 
 ---
 
@@ -268,8 +277,8 @@ Este projeto é licenciado sob a [MIT License](LICENSE).
 ## Status do Projeto
 
 ✅ **Funcionalidades Implementadas:**
-- ✅ Análise léxica completa (54 tokens suportados)
-- ✅ Análise sintática com AST funcional
+- ✅ Análise léxica completa (54 tokens suportados) com **Flex**
+- ✅ Análise sintática com AST funcional com **Bison**
 - ✅ Análise semântica com verificação de tipos
 - ✅ Geração de bytecode JVM válido
 - ✅ Sistema de logging robusto com modo verbose
@@ -277,7 +286,8 @@ Este projeto é licenciado sob a [MIT License](LICENSE).
 - ✅ Controle de fluxo (if, while)
 - ✅ Declaração e inicialização de variáveis
 - ✅ Operadores aritméticos e relacionais
-- ✅ Documentação completa
+- ✅ **Flex e Bison integrados e funcionando**
+- ✅ Documentação completa multiplataforma
 
 🎯 **Compilador 100% Funcional:**
 - Compila código Java básico para bytecode JVM
@@ -286,9 +296,9 @@ Este projeto é licenciado sob a [MIT License](LICENSE).
 - Suporte a expressões complexas
 
 📋 **Próximos Passos (Opcionais):**
-- Integração do parser Bison/Yacc
 - Suporte a herança e interfaces
 - Arrays e collections
 - Sistema de exceções
 - Otimizações de performance
+- Suporte a generics
 

@@ -1,8 +1,7 @@
 import lexer.SimpleJavaLexer;
 import lexer.Token;
-import parser.*;
-import semantic.TypeChecker;
-import codegen.BytecodeGenerator;
+import parser.SimpleJavaParser;
+import parser.ASTNode;
 import util.Logger;
 import java.io.*;
 import java.util.*;
@@ -21,14 +20,12 @@ public class TestPrograms {
         
         Logger.separator("TESTES DO COMPILADOR JAVA");
         
-        testLexer();
-        testTypeChecker();
-        testCodeGeneration();
+        testLexerAndParser();
         
         Logger.separator("TESTES CONCLUÍDOS");
     }
     
-    public static void testLexer() {
+    public static void testLexerAndParser() {
         Logger.step("LEXER", "Testando análise léxica");
         
         String testCode = """
@@ -45,158 +42,54 @@ public class TestPrograms {
             """;
             
         try {
+            // Teste do lexer
             SimpleJavaLexer lexer = new SimpleJavaLexer(testCode);
             List<Token> tokens = lexer.tokenize();
-            int count = 0;
+            Logger.success("✓ Lexer executado com sucesso: " + tokens.size() + " tokens");
             
-            for (Token token : tokens) {
-                if (count >= 20) break;
-                System.out.println(token);
-                count++;
+            // Teste do parser
+            Logger.step("PARSER", "Testando análise sintática");
+            SimpleJavaParser parser = new SimpleJavaParser(tokens);
+            ASTNode ast = parser.parse();
+            
+            Logger.success("✓ Parser executado com sucesso");
+            Logger.success("✓ AST construída: " + countNodes(ast) + " nós");
+            
+            if (Logger.getVerbose()) {
+                Logger.info("📊 Estrutura da AST:");
+                printAST(ast, 0);
             }
             
-            Logger.success("Lexer funcionando corretamente");
         } catch (Exception e) {
-            System.err.println("Erro no lexer: " + e.getMessage());
-        }
-    }
-    
-    public static void testTypeChecker() {
-        Logger.step("SEMANTIC", "Testando análise semântica");
-        
-        // AST simulada para teste
-        ASTNode program = new ASTNode("Program",
-            new ASTNode("ClassDeclaration", "HelloWorld",
-                new ASTNode("MainMethod", "main", "args",
-                    new ASTNode("Block",
-                        Arrays.asList(
-                            new ASTNode("VarDecl", 
-                                new ASTNode("Type", "int"), "x",
-                                new ASTNode("IntLiteral", 10)
-                            ),
-                            new ASTNode("VarDecl",
-                                new ASTNode("Type", "String"), "message",
-                                new ASTNode("StringLiteral", "Hello, World!")
-                            ),
-                            new ASTNode("MethodCall", "System", "out", "println",
-                                Arrays.asList(new ASTNode("Identifier", "message"))
-                            ),
-                            new ASTNode("IfStmt",
-                                new ASTNode("BinaryOp", ">",
-                                    new ASTNode("Identifier", "x"),
-                                    new ASTNode("IntLiteral", 5)
-                                ),
-                                new ASTNode("Block",
-                                    Arrays.asList(
-                                        new ASTNode("MethodCall", "System", "out", "println",
-                                            Arrays.asList(new ASTNode("StringLiteral", "x é maior que 5"))
-                                        )
-                                    )
-                                )
-                            )
-                        )
-                    )
-                )
-            )
-        );
-        
-        TypeChecker checker = new TypeChecker();
-        List<String> errors = checker.check(program);
-        
-        if (errors.isEmpty()) {
-            Logger.success("Type checker: nenhum erro encontrado");
-        } else {
-            System.out.println("✗ Type checker encontrou erros:");
-            for (String error : errors) {
-                System.out.println("  - " + error);
+            Logger.error("✗ Erro no teste: " + e.getMessage());
+            if (Logger.getVerbose()) {
+                e.printStackTrace();
             }
-            System.out.println();
         }
     }
     
-    public static void testCodeGeneration() {
-        Logger.step("CODEGEN", "Testando geração de código");
+    private static void printAST(ASTNode node, int depth) {
+        if (node == null) return;
         
-        // AST simulada para um programa simples
-        ASTNode program = new ASTNode("Program",
-            new ASTNode("ClassDeclaration", "TestProgram",
-                new ASTNode("MainMethod", "main", "args",
-                    new ASTNode("Block",
-                        Arrays.asList(
-                            new ASTNode("MethodCall", "System", "out", "println",
-                                Arrays.asList(new ASTNode("StringLiteral", "Hello from generated code!"))
-                            ),
-                            new ASTNode("VarDecl",
-                                new ASTNode("Type", "int"), "counter",
-                                new ASTNode("IntLiteral", 0)
-                            ),
-                            new ASTNode("WhileStmt",
-                                new ASTNode("BinaryOp", "<",
-                                    new ASTNode("Identifier", "counter"),
-                                    new ASTNode("IntLiteral", 3)
-                                ),
-                                new ASTNode("Block",
-                                    Arrays.asList(
-                                        new ASTNode("MethodCall", "System", "out", "println",
-                                            Arrays.asList(new ASTNode("StringLiteral", "Iteration"))
-                                        ),
-                                        new ASTNode("Assignment", "counter",
-                                            new ASTNode("BinaryOp", "+",
-                                                new ASTNode("Identifier", "counter"),
-                                                new ASTNode("IntLiteral", 1)
-                                            )
-                                        )
-                                    )
-                                )
-                            )
-                        )
-                    )
-                )
-            )
-        );
+        StringBuilder indent = new StringBuilder();
+        for (int i = 0; i < depth; i++) {
+            indent.append("  ");
+        }
         
-        BytecodeGenerator generator = new BytecodeGenerator("TestProgram");
-        String bytecode = generator.generate(program);
+        System.out.println(indent + "├─ " + node.getType() + ": " + node.getValue());
         
-        System.out.println("Código gerado:");
-        System.out.println(bytecode);
-        
-        try {
-            generator.writeToFile("TestProgram.j");
-            Logger.success("Arquivo .j gerado: TestProgram.j");
-        } catch (IOException e) {
-            System.err.println("Erro ao escrever arquivo: " + e.getMessage());
+        for (ASTNode child : node.getChildren()) {
+            printAST(child, depth + 1);
         }
     }
     
-    public static void compileAndRun(String javaCode) {
-        System.out.println("=== COMPILAÇÃO COMPLETA ===");
+    private static int countNodes(ASTNode node) {
+        if (node == null) return 0;
         
-        try {
-            // 1. Análise léxica
-            SimpleJavaLexer lexer = new SimpleJavaLexer(javaCode);
-            List<Token> tokens = lexer.tokenize();
-            
-            System.out.println("✓ Análise léxica: " + tokens.size() + " tokens");
-            
-            // 2. Análise sintática (simulada)
-            System.out.println("✓ Análise sintática: OK");
-            
-            // 3. Análise semântica
-            TypeChecker typeChecker = new TypeChecker();
-            // List<String> errors = typeChecker.check(ast);
-            System.out.println("✓ Análise semântica: OK");
-            
-            // 4. Geração de código
-            BytecodeGenerator codeGen = new BytecodeGenerator("GeneratedClass");
-            // String bytecode = codeGen.generate(ast);
-            System.out.println("✓ Geração de código: OK");
-            
-            System.out.println("🎉 Compilação concluída com sucesso!\n");
-            
-        } catch (Exception e) {
-            System.err.println("❌ Erro na compilação: " + e.getMessage());
-            e.printStackTrace();
+        int count = 1;
+        for (ASTNode child : node.getChildren()) {
+            count += countNodes(child);
         }
+        return count;
     }
 }

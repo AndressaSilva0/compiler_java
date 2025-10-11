@@ -19,6 +19,10 @@ public class Logger {
         Logger.verbose = verbose;
     }
     
+    public static boolean getVerbose() {
+        return verbose;
+    }
+    
     public static void debug(String message) {
         if (verbose && currentLevel.ordinal() <= Level.DEBUG.ordinal()) {
             log(Level.DEBUG, message);

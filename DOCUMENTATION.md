@@ -2,7 +2,7 @@
 
 ## 📋 Visão Geral
 
-Este é um compilador Java educacional desenvolvido para demonstrar os conceitos fundamentais de compilação. O projeto implementa as principais fases de um compilador: análise léxica, análise sintática, análise semântica e geração de código.
+Este é um compilador Java educacional desenvolvido para demonstrar os conceitos fundamentais de compilação. O projeto implementa **apenas as duas primeiras fases** de um compilador: **análise léxica** e **análise sintática**, utilizando **Flex** e **Bison**.
 
 ## 🏗️ Arquitetura
 
@@ -10,42 +10,49 @@ Este é um compilador Java educacional desenvolvido para demonstrar os conceitos
 
 ```
 src/
-├── lexer/           # Análise Léxica
+├── lexer/           # Análise Léxica (Flex)
 │   ├── SimpleJavaLexer.java
 │   ├── Token.java
 │   └── JavaLexer.flex
-├── parser/          # Análise Sintática
+├── parser/          # Análise Sintática (Bison)
 │   ├── ASTNode.java
 │   ├── TokenType.java
 │   └── JavaParser.y
-├── semantic/        # Análise Semântica
-│   ├── TypeChecker.java
-│   └── SymbolTable.java
-├── codegen/         # Geração de Código
-│   ├── BytecodeGenerator.java
-│   └── JVMInstructions.java
-└── util/            # Utilitários
-    └── Logger.java
+├── util/            # Utilitários
+│   └── Logger.java
+└── generated/       # Arquivos gerados por Flex/Bison
+    ├── JavaLexer.java
+    ├── JavaParser.java
+    └── sym.java
 ```
 
 ## 🔧 Componentes Principais
 
-### 1. Análise Léxica (`lexer/`)
+### 1. Análise Léxica (`lexer/`) - **Flex**
 
-**SimpleJavaLexer.java**
-- Implementa um lexer manual para Java
-- Reconhece tokens básicos: palavras reservadas, identificadores, literais
-- Suporta operadores aritméticos, relacionais e lógicos
+**JavaLexer.flex**
+- Definição Flex para análise léxica
+- Reconhece 54+ tipos de tokens Java
+- Suporta palavras reservadas, identificadores, literais
+- Operadores aritméticos, relacionais e lógicos
 - Trata comentários e espaços em branco
+
+**SimpleJavaLexer.java** (Legacy)
+- Implementação manual alternativa
+- Mantida para compatibilidade
 
 **Token.java**
 - Representa um token com tipo, valor, linha e coluna
 - Suporta diferentes tipos de valores (Object, String)
 
-**JavaLexer.flex**
-- Definição Flex para lexer alternativo (não utilizado atualmente)
+### 2. Análise Sintática (`parser/`) - **Bison/CUP**
 
-### 2. Análise Sintática (`parser/`)
+**JavaParser.y**
+- Gramática Bison/CUP para análise sintática
+- Define regras completas para Java
+- Suporte a classes, métodos, expressões
+- Controle de fluxo (if, while, for)
+- **Integrado ao sistema atual**
 
 **ASTNode.java**
 - Representa nós da Árvore Sintática Abstrata (AST)
@@ -56,38 +63,21 @@ src/
 - Enum com todos os tipos de tokens suportados
 - Categorias: palavras reservadas, literais, operadores, delimitadores
 
-**JavaParser.y**
-- Gramática Bison/Yacc para análise sintática
-- Define regras para classes, métodos, expressões
-- **Nota**: Não está integrado ao sistema atual
+### 3. Arquivos Gerados (`generated/`)
 
-### 3. Análise Semântica (`semantic/`)
+**JavaLexer.java** (Gerado por Flex)
+- Lexer Java gerado automaticamente
+- Integração com CUP para parser
 
-**TypeChecker.java**
-- Verifica compatibilidade de tipos
-- Detecta variáveis não declaradas
-- Valida operações aritméticas e lógicas
-- Sistema de escopos aninhados
+**JavaParser.java** (Gerado por CUP)
+- Parser Java gerado automaticamente
+- Implementa a gramática definida em JavaParser.y
 
-**SymbolTable.java**
-- Tabela de símbolos com suporte a escopos
-- Armazena informações de variáveis, métodos e classes
-- Suporte a herança de escopos
+**sym.java** (Gerado por CUP)
+- Constantes de símbolos para tokens
+- Interface entre lexer e parser
 
-### 4. Geração de Código (`codegen/`)
-
-**BytecodeGenerator.java**
-- Gera bytecode JVM válido
-- Suporta instruções básicas: load, store, operações
-- Gera estrutura de classe completa
-- Suporte a controle de fluxo (if, while)
-
-**JVMInstructions.java**
-- Mapeamento de tipos Java para descritores JVM
-- Instruções de carga e armazenamento
-- Utilitários para descritores de método
-
-### 5. Sistema de Logging (`util/`)
+### 4. Sistema de Logging (`util/`)
 
 **Logger.java**
 - Sistema de logging com diferentes níveis
@@ -97,24 +87,286 @@ src/
 
 ## 🚀 Como Usar
 
-### Compilação
+### 📋 Pré-requisitos
+
+**Sistemas Operacionais Suportados:**
+- ✅ **Linux** (Ubuntu, Debian, CentOS, Fedora, etc.)
+- ✅ **macOS** (10.14+)
+- ✅ **Windows** (10/11 com WSL2 ou Git Bash)
+
+**Dependências Necessárias:**
+- **Java JDK 8+** (OpenJDK ou Oracle JDK)
+- **Flex** (gerador de analisador léxico)
+- **Bison** (gerador de analisador sintático)
+- **GCC** (compilador C para Flex/Bison)
+- **Bash** (shell para scripts)
+
+### 🔧 Instalação das Dependências
+
+#### **Linux (Ubuntu/Debian):**
+```bash
+sudo apt update
+sudo apt install openjdk-11-jdk flex bison gcc build-essential
+```
+
+#### **Linux (CentOS/RHEL/Fedora):**
+```bash
+# CentOS/RHEL
+sudo yum install java-11-openjdk-devel flex bison gcc
+
+# Fedora
+sudo dnf install java-11-openjdk-devel flex bison gcc
+```
+
+#### **macOS:**
+```bash
+# Instalar Homebrew (se não tiver)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Instalar dependências
+brew install openjdk@11 flex bison gcc
+```
+
+#### **Windows (WSL2):**
+```bash
+# No WSL2 (Ubuntu)
+sudo apt update
+sudo apt install openjdk-11-jdk flex bison gcc build-essential
+```
+
+#### **Windows (Git Bash):**
+```bash
+# Instalar via Chocolatey
+choco install openjdk11 flex bison mingw
+
+# Ou baixar manualmente:
+# - OpenJDK: https://adoptium.net/
+# - Flex: https://github.com/westes/flex/releases
+# - Bison: https://www.gnu.org/software/bison/
+```
+
+### 🏗️ Compilação
 
 ```bash
+# Tornar o script executável (Linux/macOS)
+chmod +x build.sh
+
 # Compilação normal
 ./build.sh
 
 # Compilação com logs detalhados
 ./build.sh --verbose
+
+# Windows (Git Bash)
+bash build.sh
 ```
 
-### Execução dos Testes
+### 🧪 Execução dos Testes
 
+#### **Teste Básico:**
 ```bash
-# Executar testes básicos
+# Analisar arquivo específico
+java -cp bin Main examples/HelloWorld.java
+
+# Com logs detalhados
+java -cp bin Main examples/HelloWorld.java --verbose
+```
+
+#### **Teste Completo:**
+```bash
+# Executar todos os testes
 java -cp bin TestPrograms
 
-# Executar com logs detalhados
+# Com logs detalhados
 java -cp bin TestPrograms --verbose
+```
+
+#### **Teste de Erros:**
+```bash
+# Testar detecção de erros sintáticos
+java -cp bin Main examples/PascalTestWithError.java --verbose
+
+# Testar diferentes tipos de erros
+java -cp bin Main examples/ErrorExamples.java --verbose
+```
+
+### 🌐 Testando em Diferentes Sistemas
+
+#### **Linux:**
+```bash
+# Verificar dependências
+java -version
+flex --version
+bison --version
+gcc --version
+
+# Executar teste
+./build.sh && java -cp bin Main examples/HelloWorld.java
+```
+
+#### **macOS:**
+```bash
+# Verificar dependências
+java -version
+flex --version
+bison --version
+gcc --version
+
+# Executar teste
+./build.sh && java -cp bin Main examples/HelloWorld.java
+```
+
+#### **Windows (WSL2):**
+```bash
+# No terminal WSL2
+java -version
+flex --version
+bison --version
+gcc --version
+
+# Executar teste
+./build.sh && java -cp bin Main examples/HelloWorld.java
+```
+
+#### **Windows (Git Bash):**
+```bash
+# Verificar dependências
+java -version
+flex --version
+bison --version
+gcc --version
+
+# Executar teste
+bash build.sh && java -cp bin Main examples/HelloWorld.java
+```
+
+### 📁 Estrutura de Testes
+
+```
+examples/
+├── HelloWorld.java          # Teste básico
+├── CompleteTest.java        # Teste complexo
+├── PascalTest.java          # Conversão Pascal→Java
+├── PascalTestWithError.java # Teste de erro
+└── ErrorExamples.java       # Múltiplos erros
+```
+
+### 🔍 Verificação de Funcionamento
+
+#### **Teste de Análise Léxica:**
+```bash
+# Deve mostrar tokens reconhecidos
+java -cp bin Main examples/HelloWorld.java --verbose
+```
+
+#### **Teste de Análise Sintática:**
+```bash
+# Deve construir AST com sucesso
+java -cp bin Main examples/HelloWorld.java
+```
+
+#### **Teste de Detecção de Erros:**
+```bash
+# Deve mostrar erro claro e explicativo
+java -cp bin Main examples/PascalTestWithError.java --verbose
+```
+
+### 🚨 Solução de Problemas
+
+#### **Erro: "java: command not found"**
+```bash
+# Linux/macOS
+export PATH=$PATH:/usr/lib/jvm/java-11-openjdk/bin
+
+# Windows
+# Adicionar Java ao PATH nas variáveis de ambiente
+```
+
+#### **Erro: "flex: command not found"**
+```bash
+# Linux
+sudo apt install flex
+
+# macOS
+brew install flex
+
+# Windows
+# Instalar via Chocolatey ou baixar manualmente
+```
+
+#### **Erro: "bison: command not found"**
+```bash
+# Linux
+sudo apt install bison
+
+# macOS
+brew install bison
+
+# Windows
+# Instalar via Chocolatey ou baixar manualmente
+```
+
+#### **Erro: "gcc: command not found"**
+```bash
+# Linux
+sudo apt install gcc build-essential
+
+# macOS
+xcode-select --install
+
+# Windows
+# Instalar MinGW ou usar WSL2
+```
+
+#### **Erro: "Permission denied"**
+```bash
+# Linux/macOS
+chmod +x build.sh
+
+# Windows
+# Executar como administrador ou usar Git Bash
+```
+
+### 📊 Exemplo de Saída Esperada
+
+```
+🛠️  Construindo compilador Java com Flex e Bison...
+🔍 Verificando dependências...
+✅ Java JDK encontrado
+✅ Flex encontrado
+✅ Bison encontrado
+✅ GCC encontrado
+🔨 Gerando analisador léxico com Flex...
+✅ Flex executado com sucesso
+🔨 Gerando analisador sintático com Bison...
+✅ Bison executado com sucesso
+🔨 Compilando componentes Java...
+✅ Compilação concluída com sucesso!
+
+🚀 Executando análise léxica e sintática...
+========================================
+🔍 Testando com Flex (Análise Léxica)...
+--- Tokens gerados pelo Flex ---
+[Tokens do arquivo...]
+
+🔍 Testando com analisador Java completo...
+============================================================
+  COMPILADOR JAVA - ANÁLISE LÉXICA E SINTÁTICA
+============================================================
+🔍 Arquivo: examples/HelloWorld.java
+[Timestamp] ℹ️  INFO  Fase 1: Leitura do arquivo concluída
+📋 [LEXER] Analisando tokens...
+[Timestamp] ✅ SUCCESS ✓ 83 tokens encontrados
+📋 [PARSER] Construindo AST...
+[Timestamp] ✅ SUCCESS ✓ AST construída com sucesso
+
+============================================================
+  ANÁLISE CONCLUÍDA COM SUCESSO 🎉
+============================================================
+📊 Estatísticas:
+   • Análise léxica: ✓ 83 tokens
+   • Análise sintática: ✓ Concluída
+   • AST gerada: ✓ 81 nós
 ```
 
 ## 📊 Recursos Suportados

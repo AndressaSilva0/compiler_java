@@ -1,0 +1,31 @@
+# Arquivos compilados
+bin/
+*.class
+
+# Arquivos gerados por Flex/Bison
+generated/
+*.java
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Arquivos de bytecode
+*.j
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Arquivos de backup
+*~
+*.bak
+*.swp
+*.swo

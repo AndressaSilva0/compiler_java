@@ -683,10 +683,10 @@
       </div>
       
       <h1 class="hero-title">Compilador Java Educacional</h1>
-      <p class="hero-subtitle">Aprenda compilação na prática — da análise léxica à geração de bytecode JVM</p>
+      <p class="hero-subtitle">Aprenda compilação na prática — análise léxica e sintática com Flex e Bison</p>
       <p class="hero-description">
-        Projeto educacional completo que demonstra todas as etapas de um compilador Java simplificado. 
-        Visualize tokens, AST, validações semânticas, bytecode gerado e logs detalhados em tempo real.
+        Projeto educacional focado nas duas primeiras fases de um compilador Java. 
+        Implementa análise léxica com Flex e análise sintática com Bison/CUP, gerando AST completa.
       </p>
 
       <div class="cta-buttons">
@@ -706,16 +706,16 @@
 
       <div class="hero-stats">
         <div class="stat-item">
-          <span class="stat-number">5</span>
-          <span class="stat-label">Módulos</span>
+          <span class="stat-number">2</span>
+          <span class="stat-label">Fases</span>
         </div>
         <div class="stat-item">
-          <span class="stat-number">100%</span>
-          <span class="stat-label">Educacional</span>
+          <span class="stat-number">Flex</span>
+          <span class="stat-label">Lexer</span>
         </div>
         <div class="stat-item">
-          <span class="stat-number">JVM</span>
-          <span class="stat-label">Bytecode</span>
+          <span class="stat-number">Bison</span>
+          <span class="stat-label">Parser</span>
         </div>
       </div>
     </div>
@@ -725,9 +725,9 @@
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-badge">Funcionalidades</span>
-        <h2 class="section-title">Módulos Principais do Compilador</h2>
+        <h2 class="section-title">Fases do Compilador</h2>
         <p class="section-subtitle">
-          Cada módulo é independente, bem documentado e com logs detalhados para facilitar o aprendizado
+          Implementação educacional das duas primeiras fases de compilação usando Flex e Bison
         </p>
       </div>
 
@@ -736,9 +736,9 @@
           <div class="feature-icon">
             <i class="fas fa-search"></i>
           </div>
-          <h3 class="feature-title">Análise Léxica</h3>
+          <h3 class="feature-title">Análise Léxica (Flex)</h3>
           <p class="feature-description">
-            Tokenização completa do código-fonte com suporte a literais, identificadores, operadores, palavras-chave e comentários. Detecta erros léxicos com precisão.
+            Tokenização completa usando Flex com suporte a 54+ tipos de tokens: literais, identificadores, operadores, palavras-chave e comentários. Geração automática do lexer.
           </p>
         </div>
 
@@ -746,29 +746,29 @@
           <div class="feature-icon">
             <i class="fas fa-project-diagram"></i>
           </div>
-          <h3 class="feature-title">Análise Sintática</h3>
+          <h3 class="feature-title">Análise Sintática (Bison/CUP)</h3>
           <p class="feature-description">
-            Parser recursivo descendente que constrói a AST (Abstract Syntax Tree) baseada na gramática do subset Java. Detecta erros sintáticos com mensagens claras.
+            Parser gerado automaticamente com Bison/CUP que constrói AST completa baseada na gramática Java. Suporte a classes, métodos, expressões e controle de fluxo.
           </p>
         </div>
 
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <i class="fas fa-brain"></i>
+            <i class="fas fa-code"></i>
           </div>
-          <h3 class="feature-title">Análise Semântica</h3>
+          <h3 class="feature-title">Geração Automática</h3>
           <p class="feature-description">
-            Validação de tipos, verificação de escopos com tabela de símbolos, detecção de variáveis não declaradas e incompatibilidades de tipos.
+            Lexer e parser gerados automaticamente a partir de definições Flex (.flex) e Bison (.y). Build system integrado para regeneração e compilação.
           </p>
         </div>
 
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <i class="fas fa-cogs"></i>
+            <i class="fas fa-tree"></i>
           </div>
-          <h3 class="feature-title">Geração de Bytecode</h3>
+          <h3 class="feature-title">AST Completa</h3>
           <p class="feature-description">
-            Tradução da AST para bytecode JVM legível e otimizado. Gera arquivos .j prontos para execução em ambiente simulado ou JVM real.
+            Árvore Sintática Abstrata com visualização detalhada em modo verbose. Navegação e contagem de nós para análise da estrutura do código.
           </p>
         </div>
 
@@ -784,11 +784,11 @@
 
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <i class="fas fa-play-circle"></i>
+            <i class="fas fa-graduation-cap"></i>
           </div>
-          <h3 class="feature-title">Bytecode Runner</h3>
+          <h3 class="feature-title">Foco Educacional</h3>
           <p class="feature-description">
-            Interpretador de bytecode integrado para executar e testar o código gerado. Simula a JVM para fins educacionais.
+            Projeto simplificado para aprendizado das fases fundamentais de compilação. Código limpo, bem documentado e fácil de entender.
           </p>
         </div>
       </div>
@@ -799,9 +799,9 @@
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-badge">Pipeline</span>
-        <h2 class="section-title">Fluxo de Compilação</h2>
+        <h2 class="section-title">Fluxo de Análise</h2>
         <p class="section-subtitle">
-          Entenda como o código-fonte é transformado em bytecode executável através de 5 etapas principais
+          Entenda como o código-fonte é analisado através das duas primeiras fases de compilação
         </p>
       </div>
 
@@ -809,36 +809,22 @@
         <div class="pipeline-step fade-in">
           <div class="pipeline-step-number">1</div>
           <div class="pipeline-icon">🔍</div>
-          <h3 class="pipeline-title">Lexer</h3>
-          <p class="pipeline-desc">Tokenização do código-fonte</p>
+          <h3 class="pipeline-title">Flex Lexer</h3>
+          <p class="pipeline-desc">Tokenização automática</p>
         </div>
 
         <div class="pipeline-step fade-in">
           <div class="pipeline-step-number">2</div>
           <div class="pipeline-icon">🌳</div>
-          <h3 class="pipeline-title">Parser</h3>
+          <h3 class="pipeline-title">Bison Parser</h3>
           <p class="pipeline-desc">Construção da AST</p>
         </div>
 
         <div class="pipeline-step fade-in">
           <div class="pipeline-step-number">3</div>
-          <div class="pipeline-icon">🧠</div>
-          <h3 class="pipeline-title">Semântica</h3>
-          <p class="pipeline-desc">Validação de tipos e escopos</p>
-        </div>
-
-        <div class="pipeline-step fade-in">
-          <div class="pipeline-step-number">4</div>
-          <div class="pipeline-icon">⚙️</div>
-          <h3 class="pipeline-title">Codegen</h3>
-          <p class="pipeline-desc">Geração de bytecode</p>
-        </div>
-
-        <div class="pipeline-step fade-in">
-          <div class="pipeline-step-number">5</div>
-          <div class="pipeline-icon">▶️</div>
-          <h3 class="pipeline-title">Runner</h3>
-          <p class="pipeline-desc">Execução do bytecode</p>
+          <div class="pipeline-icon">📊</div>
+          <h3 class="pipeline-title">Visualização</h3>
+          <p class="pipeline-desc">AST e logs detalhados</p>
         </div>
       </div>
     </div>
@@ -879,24 +865,21 @@
             <div class="code-block">
 <span class="comment">// Organização do projeto</span>
 compilador-java/
-├── bin/                    <span class="comment">→ Classes compiladas</span>
-│   ├── codegen/           <span class="comment">→ BytecodeGenerator, JVMInstructions</span>
-│   ├── lexer/             <span class="comment">→ SimpleJavaLexer, Token</span>
-│   ├── parser/            <span class="comment">→ Parser, ASTNode, TokenType</span>
-│   ├── semantic/          <span class="comment">→ SymbolTable, TypeChecker</span>
-│   └── util/              <span class="comment">→ Logger, BytecodeRunner</span>
+├── src/                   <span class="comment">→ Código-fonte</span>
+│   ├── lexer/             <span class="comment">→ JavaLexer.flex</span>
+│   ├── parser/            <span class="comment">→ JavaParser.y, ASTNode.java</span>
+│   ├── util/              <span class="comment">→ Logger.java</span>
+│   └── Main.java          <span class="comment">→ Classe principal</span>
 │
-├── src/                   <span class="comment">→ Código-fonte Java</span>
-│   ├── codegen/           <span class="comment">→ Geração de bytecode</span>
-│   ├── lexer/             <span class="comment">→ Análise léxica</span>
-│   ├── parser/            <span class="comment">→ Análise sintática</span>
-│   ├── semantic/          <span class="comment">→ Análise semântica</span>
-│   └── util/              <span class="comment">→ Utilitários</span>
+├── generated/             <span class="comment">→ Arquivos gerados</span>
+│   ├── JavaLexer.java     <span class="comment">→ Gerado por Flex</span>
+│   ├── JavaParser.java    <span class="comment">→ Gerado por CUP</span>
+│   └── sym.java           <span class="comment">→ Símbolos gerados</span>
 │
 ├── examples/              <span class="comment">→ Programas de teste</span>
 │   └── HelloWorld.java
 │
-├── test/                  <span class="comment">→ Testes unitários</span>
+├── test/                   <span class="comment">→ Testes unitários</span>
 ├── build.sh               <span class="comment">→ Script de compilação</span>
 └── README.md              <span class="comment">→ Documentação</span>
             </div>
@@ -904,12 +887,12 @@ compilador-java/
 
           <div class="info-grid">
             <div class="info-box">
-              <h4><i class="fas fa-code"></i> Módulos Principais</h4>
+              <h4><i class="fas fa-code"></i> Arquivos Principais</h4>
               <ul>
-                <li>SimpleJavaLexer.java - Tokenizador</li>
-                <li>Parser.java - Analisador sintático</li>
-                <li>TypeChecker.java - Validador semântico</li>
-                <li>BytecodeGenerator.java - Gerador de código</li>
+                <li>JavaLexer.flex - Definição Flex</li>
+                <li>JavaParser.y - Gramática Bison</li>
+                <li>ASTNode.java - Nós da AST</li>
+                <li>Main.java - Classe principal</li>
                 <li>Logger.java - Sistema de logs</li>
         </ul>
             </div>
@@ -917,10 +900,10 @@ compilador-java/
             <div class="info-box">
               <h4><i class="fas fa-wrench"></i> Ferramentas</h4>
               <ul>
-                <li>JFlex - Gerador de lexer</li>
-                <li>CUP - Gerador de parser</li>
-                <li>JVM - Máquina virtual Java</li>
-                <li>Jasmin - Assembler de bytecode</li>
+                <li>Flex - Gerador de lexer</li>
+                <li>Bison/CUP - Gerador de parser</li>
+                <li>Java JDK 17+ - Compilação</li>
+                <li>Build.sh - Script automatizado</li>
         </ul>
             </div>
           </div>
@@ -939,17 +922,17 @@ compilador-java/
             <h4 style="margin-top:24px;margin-bottom:12px;color:var(--dark)">2. Executar com modo verbose</h4>
             <div class="command-line">./build.sh --verbose</div>
             
-            <h4 style="margin-top:24px;margin-bottom:12px;color:var(--dark)">3. Compilar um programa Java</h4>
+            <h4 style="margin-top:24px;margin-bottom:12px;color:var(--dark)">3. Analisar um programa Java</h4>
             <div class="command-line">java -cp bin Main examples/HelloWorld.java</div>
             
-            <h4 style="margin-top:24px;margin-bottom:12px;color:var(--dark)">4. Compilar com logs detalhados</h4>
+            <h4 style="margin-top:24px;margin-bottom:12px;color:var(--dark)">4. Análise com logs detalhados</h4>
             <div class="command-line">java -cp bin Main examples/HelloWorld.java --verbose</div>
           </div>
 
           <div class="doc-card">
             <h3 class="doc-title">
               <i class="fas fa-file-code"></i>
-              Exemplo de Código Suportado
+              Exemplo de Código Analisado
             </h3>
             <div class="code-block">
 <span class="keyword">public class</span> <span class="function">HelloWorld</span> {
@@ -973,7 +956,7 @@ compilador-java/
           <div class="doc-card">
             <h3 class="doc-title">
               <i class="fas fa-diagram-project"></i>
-              Etapas do Processo de Compilação
+              Etapas do Processo de Análise
             </h3>
             
             <div style="margin-top:24px">
@@ -986,42 +969,34 @@ compilador-java/
               </div>
 
               <div class="info-box" style="margin-bottom:20px">
-                <h4><i class="fas fa-2"></i> Análise Léxica (Lexer)</h4>
+                <h4><i class="fas fa-2"></i> Análise Léxica (Flex)</h4>
                 <p style="color:var(--muted);margin-top:8px">
-                  O SimpleJavaLexer converte a sequência de caracteres em tokens. Cada token possui tipo 
+                  O lexer gerado pelo Flex converte a sequência de caracteres em tokens. Cada token possui tipo 
                   (palavra-chave, identificador, operador, literal), valor e posição no código.
                 </p>
               </div>
 
               <div class="info-box" style="margin-bottom:20px">
-                <h4><i class="fas fa-3"></i> Análise Sintática (Parser)</h4>
+                <h4><i class="fas fa-3"></i> Análise Sintática (Bison/CUP)</h4>
                 <p style="color:var(--muted);margin-top:8px">
-                  O Parser consome os tokens e constrói a AST (Abstract Syntax Tree). Cada nó representa 
-                  uma construção da linguagem (classe, método, expressão, declaração).
+                  O parser gerado pelo Bison/CUP consome os tokens e constrói a AST (Abstract Syntax Tree). 
+                  Cada nó representa uma construção da linguagem (classe, método, expressão, declaração).
                 </p>
               </div>
 
               <div class="info-box" style="margin-bottom:20px">
-                <h4><i class="fas fa-4"></i> Análise Semântica</h4>
+                <h4><i class="fas fa-4"></i> Visualização da AST</h4>
                 <p style="color:var(--muted);margin-top:8px">
-                  O TypeChecker e SymbolTable validam tipos, verificam escopos, detectam variáveis não 
-                  declaradas e incompatibilidades de tipos. Garante que o programa é semanticamente correto.
-                </p>
-              </div>
-
-              <div class="info-box" style="margin-bottom:20px">
-                <h4><i class="fas fa-5"></i> Geração de Bytecode</h4>
-                <p style="color:var(--muted);margin-top:8px">
-                  O BytecodeGenerator percorre a AST e emite instruções JVM em formato legível (.j). 
-                  O bytecode pode ser executado diretamente pela JVM ou interpretado pelo BytecodeRunner.
+                  Em modo verbose, o compilador exibe a estrutura completa da AST com navegação hierárquica, 
+                  contagem de nós e informações detalhadas sobre cada elemento analisado.
                 </p>
               </div>
 
               <div class="info-box">
-                <h4><i class="fas fa-6"></i> Execução / Simulação</h4>
+                <h4><i class="fas fa-5"></i> Logs e Estatísticas</h4>
                 <p style="color:var(--muted);margin-top:8px">
-                  O BytecodeRunner interpreta ou executa o bytecode gerado para fins de demonstração e 
-                  validação. Simula o comportamento da JVM para fins educacionais.
+                  Sistema de logging detalhado mostra o progresso da análise, estatísticas de tokens encontrados, 
+                  estrutura da AST e informações educacionais sobre o processo de compilação.
                 </p>
               </div>
             </div>
@@ -1078,15 +1053,16 @@ compilador-java/
 
             <h4 style="margin-top:32px;margin-bottom:16px;color:var(--dark)">Exemplo de Saída de Logs</h4>
             <div class="code-block">
-[13:42:11.144] 🔍 <span class="keyword">DEBUG</span> Iniciando análise léxica...
-[13:42:11.188] ✅ <span class="string">SUCCESS</span> Análise léxica concluída: 47 tokens identificados
-[13:42:11.189] 🔍 <span class="keyword">DEBUG</span> Construindo AST...
-[13:42:11.210] ✅ <span class="string">SUCCESS</span> AST construída com sucesso
-[13:42:11.211] 🔍 <span class="keyword">DEBUG</span> Verificação semântica...
-[13:42:11.212] ✅ <span class="string">SUCCESS</span> Semântica OK - Nenhum erro encontrado
-[13:42:11.213] 🔍 <span class="keyword">DEBUG</span> Gerando bytecode: HelloWorld.j
-[13:42:11.214] ✅ <span class="string">SUCCESS</span> Bytecode gerado com sucesso
-[13:42:11.215] ℹ️  <span class="function">INFO</span> Compilação concluída em 71ms
+[13:42:11.144] 🔍 <span class="keyword">DEBUG</span> Iniciando análise léxica com Flex...
+[13:42:11.188] ✅ <span class="string">SUCCESS</span> Lexer Flex inicializado com sucesso
+[13:42:11.189] 🔍 <span class="keyword">DEBUG</span> Construindo AST com Bison...
+[13:42:11.210] ✅ <span class="string">SUCCESS</span> Parser Bison executado com sucesso
+[13:42:11.211] ✅ <span class="string">SUCCESS</span> AST construída: 15 nós
+[13:42:11.212] 📊 <span class="function">INFO</span> Estrutura da AST:
+├─ COMPILATION_UNIT: compilation_unit
+  ├─ CLASS_DECLARATION: class
+    ├─ IDENTIFIER: HelloWorld
+[13:42:11.213] ℹ️  <span class="function">INFO</span> Análise concluída em 69ms
             </div>
           </div>
         </div>
@@ -1116,10 +1092,10 @@ compilador-java/
 <span class="comment"># Compilar com logs detalhados</span>
 ./build.sh --verbose
 
-<span class="comment"># Executar compilador</span>
+<span class="comment"># Analisar programa Java</span>
 java -cp bin Main examples/HelloWorld.java
 
-<span class="comment"># Executar com modo verbose</span>
+<span class="comment"># Análise com modo verbose</span>
 java -cp bin Main examples/HelloWorld.java --verbose
           </div>
         </div>
@@ -1154,7 +1130,7 @@ java -cp bin Main examples/HelloWorld.java --verbose
           <h3>Compilador Java Educacional</h3>
           <p style="color:var(--muted-light);margin-top:12px;line-height:1.7">
             Projeto open source para ensino de compiladores. Aprenda na prática como funciona 
-            cada etapa da compilação de código Java.
+            a análise léxica e sintática de código Java usando Flex e Bison.
           </p>
           <div class="social-links">
             <a href="#" class="social-link" aria-label="GitHub">
