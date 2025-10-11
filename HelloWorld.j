@@ -17,5 +17,12 @@
   iconst_5
   ifeq L0
 L0:
+  iconst_0
+L2:
+  ; load counter
+  iconst_3
+  ifeq L3
+  goto L2
+L3:
   return
 .end method

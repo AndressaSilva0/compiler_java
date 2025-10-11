@@ -8,5 +8,11 @@ public class HelloWorld {
         if (x > 5) {
             System.out.println("x é maior que 5");
         }
+        
+        int counter = 0;
+        while (counter < 3) {
+            System.out.println("Counter: " + counter);
+            counter = counter + 1;
+        }
     }
 }

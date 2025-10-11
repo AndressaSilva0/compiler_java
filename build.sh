@@ -12,21 +12,35 @@ fi
 # Criar diretórios
 mkdir -p bin examples
 
-# Compilar
+# Compilar na ORDEM CORRETA
 echo "🔨 Compilando código fonte..."
-javac -cp bin -d bin src/util/*.java
+
+# 1. Primeiro: utilitários básicos (Logger)
+javac -d bin src/util/*.java
+
+# 2. Segundo: parser (depende de util)
 javac -cp bin -d bin src/parser/*.java
+
+# 3. Terceiro: lexer (depende de parser e util)
 javac -cp bin -d bin src/lexer/*.java
+
+# 4. Quarto: semantic (depende de parser, lexer e util)
 javac -cp bin -d bin src/semantic/*.java
+
+# 5. Quinto: codegen (depende de tudo acima)
 javac -cp bin -d bin src/codegen/*.java
+
+# 6. Sexto: testes (depende de tudo)
 javac -cp bin -d bin test/*.java
+
+# 7. Último: Main (depende de tudo)
 javac -cp bin -d bin src/Main.java
 
 if [ $? -eq 0 ]; then
     echo "✅ Compilação concluída com sucesso!"
     echo ""
     
-    # Criar arquivo de exemplo
+    # Criar arquivo de exemplo ATUALIZADO
     cat > examples/HelloWorld.java << 'EOF'
 public class HelloWorld {
     public static void main(String[] args) {
@@ -37,6 +51,12 @@ public class HelloWorld {
         
         if (x > 5) {
             System.out.println("x é maior que 5");
+        }
+        
+        int counter = 0;
+        while (counter < 3) {
+            System.out.println("Counter: " + counter);
+            counter = counter + 1;
         }
     }
 }
