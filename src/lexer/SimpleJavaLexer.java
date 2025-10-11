@@ -18,8 +18,13 @@ public class SimpleJavaLexer {
     public List<Token> tokenize() {
         List<Token> tokens = new ArrayList<>();
         
+        System.out.println("🔍 [DEBUG] Iniciando análise léxica...");
+        System.out.println("📄 [DEBUG] Entrada: " + input.substring(0, Math.min(50, input.length())) + (input.length() > 50 ? "..." : ""));
+        
         while (position < input.length()) {
             char current = input.charAt(position);
+            
+            System.out.println("🔍 [DEBUG] Analisando caractere '" + current + "' na posição " + position + " (linha " + line + ", coluna " + column + ")");
             
             // Ignorar espaços em branco
             if (Character.isWhitespace(current)) {
@@ -49,6 +54,7 @@ public class SimpleJavaLexer {
             if (Character.isLetter(current) || current == '_') {
                 String word = readWord();
                 TokenType type = getKeywordType(word);
+                System.out.println("✅ [DEBUG] Token encontrado: " + type + " = '" + word + "'");
                 tokens.add(new Token(type, word, line, column - word.length()));
                 continue;
             }
@@ -56,6 +62,7 @@ public class SimpleJavaLexer {
             // Números
             if (Character.isDigit(current)) {
                 String number = readNumber();
+                System.out.println("✅ [DEBUG] Token encontrado: INTEGER_LITERAL = '" + number + "'");
                 tokens.add(new Token(TokenType.INTEGER_LITERAL, number, line, column - number.length()));
                 continue;
             }
@@ -63,6 +70,7 @@ public class SimpleJavaLexer {
             // Strings
             if (current == '"') {
                 String str = readString();
+                System.out.println("✅ [DEBUG] Token encontrado: STRING_LITERAL = '" + str + "'");
                 tokens.add(new Token(TokenType.STRING_LITERAL, str, line, column - str.length()));
                 continue;
             }
@@ -77,6 +85,7 @@ public class SimpleJavaLexer {
             // Operadores e delimitadores
             Token token = readOperatorOrDelimiter();
             if (token != null) {
+                System.out.println("✅ [DEBUG] Token encontrado: " + token.getType() + " = '" + token.getValue() + "'");
                 tokens.add(token);
                 continue;
             }
